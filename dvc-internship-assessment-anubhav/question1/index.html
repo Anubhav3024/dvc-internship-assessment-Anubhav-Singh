@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asian Air Max - Premium Product Card</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #c29d6d; /* Tan/Beige from shoe */
+        --secondary: #2d5a4c; /* Dark Forest Green from user image */
+        --accent: #f39c12;
+        --text-main: #f8fafc; /* Back to light text for dark green card */
+        --text-muted: #94a3b8;
+        --bg-body: #f8fafc;
+        --card-bg: rgba(45, 90, 76, 0.95); /* Apply deep forest green */
+        --success: #10b981;
+        --danger: #ef4444;
+        --radius-xl: 32px;
+        --radius-lg: 16px;
+        --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+        --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #1e3a31 0%,
+          #e6f0ec 40%,
+          #fefcf9 50%,
+          #f5ebe0 60%,
+          #a68b5b 100%
+        );
+        background-size: 200% 200%;
+        animation: gradientMove 15s ease-in-out infinite;
+        position: relative;
+        color: var(--text-main);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 40px 20px;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.03;
+        pointer-events: none;
+        z-index: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+
+      @keyframes gradientMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Entrance Animation */
+      @keyframes slideUpFade {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .container {
+        width: 100%;
+        max-width: 420px;
+        animation: slideUpFade 0.8s ease-out forwards;
+      }
+
+      .product-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: relative;
+      }
+
+      /* Glow Effect & Grain Texture */
+      .product-card::before {
+        content: "";
+        position: absolute;
+        inset: -40px;
+        background: radial-gradient(
+          circle,
+          rgba(45, 90, 76, 0.2),
+          transparent 70%
+        );
+        filter: blur(60px);
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      .product-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px) scale(1.01);
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+        border-color: rgba(194, 157, 109, 0.3); /* Accent border on hover */
+      }
+
+      .carousel-wrapper {
+        position: relative;
+        width: 100%;
+        background: #1e3a31; /* Matching dark green image bg */
+        overflow: hidden;
+        z-index: 2;
+      }
+
+      .carousel-track {
+        display: flex;
+        height: 100%;
+        transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+      }
+
+      .carousel-item {
+        min-width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .carousel-item img {
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+        transition: var(--transition);
+        filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.15));
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) scale(1);
+        }
+        50% {
+          transform: translateY(-15px) scale(1.02);
+        }
+      }
+
+      .product-card:hover .carousel-item img {
+        transform: scale(1.1) translateY(-10px);
+        filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.2));
+      }
+
+      .carousel-dots {
+        display: flex;
+        gap: 8px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        background: rgba(194, 157, 109, 0.4); /* Translucent tan dots */
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .dot.active {
+        width: 24px;
+        background: var(--primary);
+        border-radius: 10px;
+      }
+
+      /* Navigation Buttons */
+      .carousel-nav-btn {
+        width: 38px;
+        height: 38px;
+        background: #2d5a4c; /* Forest green from user image */
+        border: none;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: var(--transition);
+        color: white; /* White arrows */
+        box-shadow: 0 4px 15px rgba(45, 90, 76, 0.2);
+        z-index: 10;
+      }
+
+      .carousel-nav-btn:hover {
+        transform: scale(1.1);
+        background: #1e3a31; /* Slightly darker on hover */
+      }
+
+      .carousel-nav-btn:active {
+        transform: scale(0.9);
+        background: #3e7a68; /* Lighter shade effect on click */
+      }
+
+      .carousel-controls {
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        z-index: 10;
+        background: rgba(
+          227,
+          213,
+          202,
+          0.4
+        ); /* Light translucent tan/sand bar */
+        padding: 6px 16px;
+        border-radius: 50px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Badge Styling */
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+        }
+        70% {
+          transform: scale(1.05);
+          box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+        }
+      }
+
+      .discount-badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: linear-gradient(45deg, #ef4444, #f43f5e);
+        color: white;
+        padding: 6px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        border-radius: 50px;
+        z-index: 20;
+        animation: pulse 2s infinite;
+      }
+
+      .wishlist-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 44px;
+        height: 44px;
+        background: #f5ebe0; /* Light cream tan from user image */
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        transition: var(--transition);
+        z-index: 10;
+        color: #ccc;
+      }
+
+      .wishlist-btn:hover {
+        color: #f43f5e;
+        transform: scale(1.1);
+      }
+
+      .wishlist-btn.active {
+        color: #f43f5e;
+        animation: heartBeat 0.4s ease-out;
+      }
+
+      @keyframes heartBeat {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.3);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* Info Section */
+      .product-info {
+        padding: 24px;
+      }
+
+      .product-category {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--primary);
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .product-title {
+        font-family: "Sora", sans-serif;
+        font-size: 42px;
+        font-weight: 800;
+        margin-bottom: 16px;
+        line-height: 1;
+        letter-spacing: -1.5px;
+        color: #ffffff;
+      }
+
+      .product-description {
+        font-family: "Inter", sans-serif;
+        font-size: 15px;
+        color: var(--text-muted);
+        line-height: 1.8;
+        margin-bottom: 32px;
+        max-width: 450px;
+      }
+
+      .price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 32px;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        padding-top: 24px;
+      }
+
+      .discount-price {
+        font-family: "Sora", sans-serif;
+        font-size: 34px;
+        font-weight: 700;
+        background: linear-gradient(
+          45deg,
+          #c29d6d,
+          #f39c12
+        ); /* Brown/Tan gradient */
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .original-price {
+        font-size: 16px;
+        color: var(--text-muted);
+        text-decoration: line-through;
+        opacity: 0.7;
+      }
+
+      /* Quantity Selector */
+      .quantity-selector {
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50px;
+        padding: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s;
+      }
+
+      .quantity-selector:focus-within {
+        border-color: var(--primary);
+        background: white;
+        box-shadow: 0 0 0 4px rgba(45, 90, 76, 0.1);
+      }
+
+      .qty-btn {
+        background: #f5ebe0;
+        border: none;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: var(--transition);
+        color: #2d5a4c;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+
+      .qty-btn:hover:not(:disabled) {
+        background: #e3d5ca;
+        transform: scale(1.1);
+      }
+
+      .qty-btn:active {
+        transform: scale(0.85); /* Click scaling effect */
+      }
+
+      .qty-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      #quantity-display {
+        width: 40px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 16px;
+        user-select: none;
+        color: #2d5a4c;
+      }
+
+      /* Add to Cart Button */
+      .cart-action {
+        padding: 0 24px 24px;
+      }
+
+      .add-to-cart-btn {
+        width: 100%;
+        background: #f5ebe0;
+        color: #2d5a4c;
+        border: none;
+        padding: 20px;
+        border-radius: 18px;
+        font-family: "Sora", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 20px -10px rgba(45, 90, 76, 0.3);
+      }
+
+      /* Button Noise Texture */
+      .add-to-cart-btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.1;
+        pointer-events: none;
+        z-index: 1;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+
+      .add-to-cart-btn span,
+      .add-to-cart-btn svg {
+        position: relative;
+        z-index: 2;
+      }
+
+      .add-to-cart-btn:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 20px 30px -10px rgba(45, 90, 76, 0.4);
+        background: #e3d5ca;
+      }
+
+      .add-to-cart-btn:hover::before {
+        left: 100%;
+      }
+
+      .add-to-cart-btn:active {
+        transform: translateY(0);
+      }
+
+      /* Toast Styling */
+      .toast-container {
+        position: fixed;
+        top: 24px;
+        right: -400px;
+        background: white;
+        padding: 16px 24px;
+        border-radius: var(--radius-lg);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        z-index: 1000;
+        transition: right 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        border-left: 5px solid var(--success);
+      }
+
+      .toast-container.show {
+        right: 24px;
+      }
+
+      .toast-icon {
+        width: 40px;
+        height: 40px;
+        background: #ecfdf5;
+        color: var(--success);
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .toast-text h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+
+      .toast-text p {
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      /* --- Responsive Breakpoints --- */
+
+      /* Mobile: < 768px */
+      @media (max-width: 767px) {
+        .container {
+          max-width: 100%;
+        }
+        .product-card {
+          flex-direction: column;
+        }
+        .carousel-wrapper {
+          aspect-ratio: 1 / 1;
+        }
+        .product-title {
+          font-size: 24px;
+        }
+      }
+
+      /* Tablet: 768px - 1023px */
+      @media (min-width: 768px) and (max-width: 1023px) {
+        .container {
+          max-width: 700px;
+        }
+        .product-card {
+          display: flex;
+        }
+        .carousel-wrapper {
+          flex: 0 0 40%;
+          width: 40%;
+        }
+        .content {
+          flex: 0 0 60%;
+          display: flex;
+          flex-direction: column;
+        }
+        .product-info {
+          padding: 30px;
+          flex-grow: 1;
+        }
+        .cart-action {
+          padding: 0 30px 30px;
+        }
+      }
+
+      /* Desktop: >= 1024px */
+      @media (min-width: 1024px) {
+        .container {
+          max-width: 950px;
+        }
+        .product-card {
+          display: flex;
+        }
+        .carousel-wrapper {
+          flex: 0 0 40%;
+          width: 40%;
+        }
+        .content {
+          flex: 0 0 60%;
+          display: flex;
+          flex-direction: column;
+        }
+        .product-info {
+          padding: 50px;
+          flex-grow: 1;
+        }
+        .cart-action {
+          padding: 0 50px 50px;
+        }
+        .product-title {
+          font-size: 36px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <article class="product-card">
+        <!-- Discount Badge -->
+        <span class="discount-badge">15% OFF</span>
+
+        <!-- Wishlist Button -->
+        <button
+          type="button"
+          class="wishlist-btn"
+          id="wishlist-btn"
+          aria-label="Add to wishlist"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            stroke="none"
+          >
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+            ></path>
+          </svg>
+        </button>
+
+        <!-- Image Carousel -->
+        <div class="carousel-wrapper">
+          <div class="carousel-track" id="carousel-track">
+            <div class="carousel-item">
+              <img
+                src="715RCGMt2tL._SY535_.jpg"
+                alt="Nike Air Max Pulse - Premium View 1"
+                onerror="
+                  this.onerror = null;
+                  this.src = 'https://placehold.co/600x600?text=Product+Image';
+                "
+              />
+            </div>
+            <div class="carousel-item">
+              <img
+                src="7183evkkbCL._SY535_.jpg"
+                alt="Nike Air Max Pulse - Premium View 2"
+                onerror="
+                  this.onerror = null;
+                  this.src = 'https://placehold.co/600x600?text=Product+Image';
+                "
+              />
+            </div>
+            <div class="carousel-item">
+              <img
+                src="71ivYMOzncL._SY535_.jpg"
+                alt="Nike Air Max Pulse - Premium View 3"
+                onerror="
+                  this.onerror = null;
+                  this.src = 'https://placehold.co/600x600?text=Product+Image';
+                "
+              />
+            </div>
+            <div class="carousel-item">
+              <img
+                src="71Kj1PKkSnL._SY535_.jpg"
+                alt="Nike Air Max Pulse - Premium View 4"
+                onerror="
+                  this.onerror = null;
+                  this.src = 'https://placehold.co/600x600?text=Product+Image';
+                "
+              />
+            </div>
+            <div class="carousel-item">
+              <img
+                src="71OFT4IKDFL._SY535_.jpg"
+                alt="Nike Air Max Pulse - Premium View 5"
+                onerror="
+                  this.onerror = null;
+                  this.src = 'https://placehold.co/600x600?text=Product+Image';
+                "
+              />
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <button
+              type="button"
+              class="carousel-nav-btn"
+              id="prev-slide"
+              aria-label="Previous slide"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              >
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <div class="carousel-dots" id="carousel-dots">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <button
+              type="button"
+              class="carousel-nav-btn"
+              id="next-slide"
+              aria-label="Next slide"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              >
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Details -->
+        <div class="content">
+          <section class="product-info">
+            <span class="product-category">Lifestyle Sneaker</span>
+            <h1 class="product-title">Asian Air Pulse</h1>
+            <p class="product-description">
+              Inspired by the pulse of the city, the Air Pulse brings a tough,
+              vacuum-sealed look to the iconic Air silhouette. Loaded with
+              point-loaded Air cushioning for ultimate comfort.
+            </p>
+
+            <div class="price-row">
+              <div class="price-group">
+                <span class="discount-price" id="curr-price">₹12,495</span>
+                <span class="original-price">₹14,700</span>
+              </div>
+
+              <div class="quantity-selector" role="group" aria-label="Quantity">
+                <button
+                  type="button"
+                  class="qty-btn"
+                  id="decrease"
+                  aria-label="Decrease quantity"
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+                <span id="quantity-display" aria-live="polite">1</span>
+                <button
+                  type="button"
+                  class="qty-btn"
+                  id="increase"
+                  aria-label="Increase quantity"
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                  >
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <div class="cart-action">
+            <button type="button" class="add-to-cart-btn" id="add-to-cart">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path
+                  d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+                ></path>
+              </svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast">
+      <div class="toast-icon">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <div class="toast-text">
+        <h4>Success!</h4>
+        <p id="toast-message">Item added to your cart.</p>
+      </div>
+    </div>
+
+    <script>
+      // State Management
+      const state = {
+        productName: "Asian Air Pulse",
+        price: 12495,
+        quantity: 1,
+        maxQuantity: 10,
+        minQuantity: 1,
+        currentIndex: 0,
+        isWishlisted: false,
+        imagesCount: 5,
+      };
+
+      const elements = {
+        track: document.getElementById("carousel-track"),
+        dots: document.querySelectorAll(".dot"),
+        decrease: document.getElementById("decrease"),
+        increase: document.getElementById("increase"),
+        quantityDisplay: document.getElementById("quantity-display"),
+        addToCartBtn: document.getElementById("add-to-cart"),
+        toast: document.getElementById("toast"),
+        toastMsg: document.getElementById("toast-message"),
+        wishlistBtn: document.getElementById("wishlist-btn"),
+        prevBtn: document.getElementById("prev-slide"),
+        nextBtn: document.getElementById("next-slide"),
+      };
+
+      // --- Carousel Logic ---
+      function updateCarousel() {
+        elements.track.style.transform = `translateX(-${state.currentIndex * 100}%)`;
+        elements.dots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === state.currentIndex);
+        });
+      }
+
+      function prevSlide() {
+        state.currentIndex =
+          (state.currentIndex - 1 + state.imagesCount) % state.imagesCount;
+        updateCarousel();
+      }
+
+      function nextSlide() {
+        state.currentIndex = (state.currentIndex + 1) % state.imagesCount;
+        updateCarousel();
+      }
+
+      let autoSlide = setInterval(nextSlide, 5000);
+
+      // Nav Control Interaction
+      elements.prevBtn.addEventListener("click", () => {
+        prevSlide();
+        resetAutoSlide();
+      });
+
+      elements.nextBtn.addEventListener("click", () => {
+        nextSlide();
+        resetAutoSlide();
+      });
+
+      function resetAutoSlide() {
+        clearInterval(autoSlide);
+        autoSlide = setInterval(nextSlide, 5000);
+      }
+
+      // Dot Interaction
+      elements.dots.forEach((dot, idx) => {
+        dot.addEventListener("click", () => {
+          state.currentIndex = idx;
+          updateCarousel();
+          resetAutoSlide();
+        });
+      });
+
+      // --- Quantity Logic ---
+      function updateQuantityUI() {
+        elements.quantityDisplay.textContent = state.quantity;
+        elements.decrease.disabled = state.quantity <= state.minQuantity;
+        elements.increase.disabled = state.quantity >= state.maxQuantity;
+      }
+
+      elements.increase.addEventListener("click", () => {
+        if (state.quantity < state.maxQuantity) {
+          state.quantity++;
+          updateQuantityUI();
+        }
+      });
+
+      elements.decrease.addEventListener("click", () => {
+        if (state.quantity > state.minQuantity) {
+          state.quantity--;
+          updateQuantityUI();
+        }
+      });
+
+      // --- Wishlist Interaction ---
+      elements.wishlistBtn.addEventListener("click", () => {
+        state.isWishlisted = !state.isWishlisted;
+        elements.wishlistBtn.classList.toggle("active", state.isWishlisted);
+      });
+
+      // --- Add to Cart & Toast Logic ---
+      elements.addToCartBtn.addEventListener("click", () => {
+        const total = state.price * state.quantity;
+        const formattedTotal = new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+          maximumFractionDigits: 0,
+        }).format(total);
+
+        // Styled Console Log
+        console.log(
+          "%c 🛒 Item Added to Cart! ",
+          "color: white; background: #6366f1; padding: 8px 12px; border-radius: 8px; font-weight: bold; font-family: sans-serif;",
+        );
+        console.table({
+          "Product Name": state.productName,
+          Quantity: state.quantity,
+          "Unit Price": `₹${state.price}`,
+          "Total Amount": formattedTotal,
+          Timestamp: new Date().toLocaleTimeString(),
+        });
+
+        // Show Toast
+        elements.toastMsg.textContent = `${state.quantity} ${state.quantity > 1 ? "items" : "item"} added. Total: ${formattedTotal}`;
+        elements.toast.classList.add("show");
+
+        // Hide after 4 seconds
+        setTimeout(() => {
+          elements.toast.classList.remove("show");
+        }, 4000);
+      });
+
+      // Initial UI Update
+      updateQuantityUI();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1702 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WeatherSky - Modern Dashboard</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <style>
+      :root {
+        --primary: #1e88e5;
+        --primary-light: #42a5f5;
+        --bg-light: #f7fbff;
+        --bg-accent: #e3f2fd;
+        --card-bg: #ffffff;
+        --text-main: #1a1a1a;
+        --text-muted: #64748b;
+        --error: #ef4444;
+        --shadow: 0 10px 30px rgba(30, 136, 229, 0.08);
+        --radius: 20px;
+        --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+        /* Landscape Variables - Day (Lush Green) */
+        --landscape-sky: linear-gradient(
+          0deg,
+          #fce055 0%,
+          #10b981 50%,
+          #3b82f6 100%
+        );
+        --landscape-hill-1: #2d6a4f;
+        --landscape-hill-2: #40916c;
+        --landscape-hill-3: #1b4332;
+        --landscape-hill-4: #081c15;
+        --landscape-tree-1: #2d6a4f;
+        --landscape-tree-2: #1b4332;
+        --landscape-ocean: linear-gradient(0deg, #4facfe 0%, #00f2fe 100%);
+        --landscape-reflection: rgba(255, 255, 255, 0.4);
+      }
+
+      /* Dark Mode Theme Variables */
+      body.night-mode {
+        --bg-light: #1d1f2c;
+        --bg-accent: #2d3142;
+        --card-bg: #2d3142;
+        --text-main: #f3fdff;
+        --text-muted: #aacadf;
+        --primary: #60a5fa;
+        --primary-light: #93c5fd;
+        --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+
+        /* Landscape Variables - Night (Teal/Blue) */
+        --landscape-sky: linear-gradient(0deg, #aff3e6 0%, #4183aa 100%);
+        --landscape-hill-1: #4bcacc;
+        --landscape-hill-2: #3f85a8;
+        --landscape-hill-3: #47567f;
+        --landscape-hill-4: #4a4973;
+        --landscape-tree-1: #47567f;
+        --landscape-tree-2: #4a4973;
+        --landscape-ocean: linear-gradient(0deg, #8ce8e1 0%, #8de9dd 100%);
+        --landscape-reflection: rgba(255, 255, 255, 0.2);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Outfit", sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-light);
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 2rem 1rem;
+        line-height: 1.6;
+      }
+
+      .app-container {
+        width: 100%;
+        max-width: 1100px;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Header & Search */
+      header {
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+
+      .logo h1 {
+        color: var(--primary);
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: -1px;
+        margin-bottom: 0.5rem;
+      }
+
+      .logo p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+      }
+
+      .search-section {
+        display: flex;
+        justify-content: center;
+        margin: 1rem 0;
+      }
+
+      .search-bar {
+        background: var(--card-bg);
+        padding: 0.5rem;
+        border-radius: 50px;
+        display: flex;
+        width: 100%;
+        max-width: 600px;
+        box-shadow: var(--shadow);
+        border: 2px solid transparent;
+        transition: var(--transition);
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--primary-light);
+        transform: translateY(-2px);
+        box-shadow: 0 15px 40px rgba(30, 136, 229, 0.15);
+      }
+
+      .search-bar input {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 0.8rem 1.5rem;
+        font-size: 1.1rem;
+        background: transparent;
+        color: var(--text-main);
+      }
+
+      .night-mode .search-bar input {
+        color: white;
+      }
+
+      .search-bar button {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 0 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .search-bar button:hover {
+        background: var(--primary-light);
+        transform: scale(1.02);
+      }
+
+      /* Status Area */
+      .status-area {
+        min-height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #loader {
+        width: 40px;
+        height: 40px;
+        border: 4px solid var(--bg-accent);
+        border-top: 4px solid var(--primary);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        display: none;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      #error-banner {
+        background: #fef2f2;
+        color: var(--error);
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        border: 1px solid #fee2e2;
+        display: none;
+        font-weight: 500;
+        animation: shake 0.4s ease-in-out;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+
+      /* Current Weather Card */
+      .current-card {
+        background: var(--card-bg);
+        border-radius: var(--radius);
+        padding: 3rem;
+        box-shadow: var(--shadow);
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 2rem;
+        position: relative;
+        overflow: hidden;
+        display: none; /* Shown on data load */
+      }
+
+      .current-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 6px;
+        height: 100%;
+        background: var(--primary);
+      }
+
+      .weather-info h2 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 0.2rem;
+        background: linear-gradient(90deg, var(--primary) 0%, #00d2ff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+      }
+
+      .weather-info .date {
+        color: var(--text-muted);
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+      }
+
+      .main-temp {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .main-temp span {
+        font-size: 5.5rem;
+        font-weight: 800;
+        letter-spacing: -2px;
+        color: var(--primary);
+      }
+
+      .main-temp img {
+        width: 120px;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+      }
+
+      .weather-desc {
+        font-size: 1.5rem;
+        font-weight: 500;
+        text-transform: capitalize;
+        color: var(--text-muted);
+      }
+
+      .details-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+
+      /* Premium Detail Cards (Uiverse Notification Style) */
+      .detail-card {
+        display: flex;
+        flex-direction: column;
+        isolation: isolate;
+        position: relative;
+        width: 100%;
+        height: 140px;
+        background: #29292c;
+        border-radius: 1rem;
+        overflow: hidden;
+        font-family: inherit;
+        font-size: 16px;
+        --gradient: linear-gradient(to bottom, #2eadff, #3d83ff, #7e61ff);
+        --color: #32a6ff;
+      }
+
+      .detail-card:before {
+        position: absolute;
+        content: "";
+        inset: 0.0625rem;
+        border-radius: 0.9375rem;
+        background: var(--bg-light); /* Adaptive inner bg */
+        z-index: 2;
+      }
+
+      .detail-card:after {
+        position: absolute;
+        content: "";
+        width: 0.25rem;
+        inset: 0.65rem auto 0.65rem 0.5rem;
+        border-radius: 0.125rem;
+        background: var(--gradient);
+        transition: transform 300ms ease;
+        z-index: 4;
+      }
+
+      .detail-card:hover:after {
+        transform: translateX(0.15rem);
+      }
+
+      .notititle {
+        color: var(--primary);
+        padding: 0.65rem 0.25rem 0.4rem 1.25rem;
+        font-weight: 600;
+        font-size: 1rem; /* Slightly smaller for grid fit */
+        transition: transform 300ms ease;
+        z-index: 5;
+        text-transform: uppercase;
+      }
+
+      .detail-card:hover .notititle {
+        transform: translateX(0.15rem);
+      }
+
+      .notibody {
+        color: var(--text-main);
+        padding: 0 1.25rem;
+        transition: transform 300ms ease;
+        z-index: 5;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .detail-card:hover .notibody {
+        transform: translateX(0.25rem);
+      }
+
+      .notiglow,
+      .notiborderglow {
+        position: absolute;
+        width: 20rem;
+        height: 20rem;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(
+          circle closest-side at center,
+          white,
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 300ms ease;
+      }
+
+      .notiglow {
+        z-index: 3;
+      }
+
+      .notiborderglow {
+        z-index: 1;
+      }
+
+      .detail-card:hover .notiglow {
+        opacity: 0.1;
+      }
+
+      .detail-card:hover .notiborderglow {
+        opacity: 0.1;
+      }
+
+      /* Forecast Grid */
+      .forecast-section {
+        display: none; /* Shown on data load */
+      }
+
+      .forecast-section h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--text-main);
+        position: relative;
+        display: inline-block;
+      }
+
+      .forecast-section h3::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: var(--primary);
+        border-radius: 2px;
+      }
+
+      .forecast-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1.2rem;
+      }
+
+      /* Lush Landscape Forecast Cards */
+      .forecast-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1.5rem;
+        margin-top: 1rem;
+      }
+
+      .landscape-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        width: 100%;
+        min-width: 200px;
+        width: 100%;
+        min-width: 200px;
+        height: 380px; /* Reduced height as requested */
+        border-radius: 20px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        background-color: var(--card-bg);
+        transition: var(--transition);
+      }
+
+      .landscape-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      .landscape-section {
+        position: relative;
+        width: 100%;
+        height: 50%;
+        overflow: hidden;
+      }
+
+      .landscape-section * {
+        position: absolute;
+      }
+
+      .sky-landscape {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          0deg,
+          #ff9e2c 0%,
+          #fce055 40%,
+          #00b4d8 100%
+        );
+      }
+
+      .sun-landscape {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: white;
+        bottom: 40%;
+        left: 20%;
+        filter: drop-shadow(0px 0px 10px white);
+      }
+
+      .ocean-landscape {
+        bottom: 0;
+        width: 100%;
+        height: 30%;
+        background: linear-gradient(0deg, #f1c07d 0%, #f7da96 100%);
+        opacity: 0.6;
+      }
+
+      /* Hills (Fresh Morning Palette — Layered Depth) */
+      .hill-1 {
+        right: -25%;
+        bottom: 15%;
+        width: 140px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #a7e3c1;
+      } /* Background Misty */
+      .hill-2 {
+        right: -35%;
+        bottom: 5%;
+        width: 140px;
+        height: 70px;
+        border-radius: 50%;
+        background-color: #5bbf8a;
+      } /* Midground Fresh */
+      .hill-3 {
+        left: -50%;
+        bottom: -15%;
+        width: 200px;
+        height: 100px;
+        border-radius: 50%;
+        background-color: #2e7d5b;
+        z-index: 3;
+      } /* Foreground Dark */
+      .hill-4 {
+        right: -50%;
+        bottom: -25%;
+        width: 220px;
+        height: 120px;
+        border-radius: 50%;
+        background-color: #2e7d5b;
+        z-index: 3;
+      }
+
+      .tree {
+        width: 30px;
+        height: 45px;
+        z-index: 4;
+        bottom: 15%;
+      }
+      .tree-1 {
+        left: 10%;
+      }
+      .tree-2 {
+        left: 40%;
+      }
+      .tree-3 {
+        right: 10%;
+      }
+
+      /* Sunrise Sun Glow Effect */
+      .sun-landscape::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle at center,
+          rgba(255, 255, 200, 0.6),
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+
+      .filter {
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.25) 0%,
+          /* Morning Fog Layer */ rgba(255, 255, 255, 0) 40%
+        );
+        z-index: 5;
+        opacity: 0.3;
+        pointer-events: none;
+      }
+
+      /* Content Section */
+      .content-section-landscape {
+        width: 100%;
+        height: 50%;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: var(--card-bg);
+        color: var(--text-main);
+        z-index: 10;
+      }
+
+      .weather-main-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .weather-main-info h4 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0;
+      }
+      .weather-main-info p {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin: 0;
+      }
+
+      .temp-landscape {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      .metrics-landscape {
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid var(--bg-accent);
+        padding-top: 0.5rem;
+        margin-top: 0.5rem;
+      }
+
+      .metric-small {
+        display: flex;
+        flex-direction: column;
+        font-size: 0.75rem;
+      }
+      .metric-small .label {
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+      .metric-small .val {
+        font-weight: 700;
+        color: var(--text-main);
+      }
+
+      /* Night Landscape Overrides */
+      .night-mode .sky-landscape {
+        background: linear-gradient(0deg, #aff3e6 0%, #4183aa 100%);
+      }
+
+      .night-mode .sun-landscape {
+        display: none; /* Hide sun in night mode */
+      }
+
+      /* Moon Structure for Night Mode */
+      .moon-landscape {
+        display: none;
+        position: absolute;
+        align-items: center;
+        justify-content: center;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        bottom: 40%;
+        left: 23%;
+        filter: drop-shadow(0px 0px 10px white);
+        z-index: 2;
+      }
+
+      .night-mode .moon-landscape {
+        display: flex;
+      }
+
+      .shine-1 {
+        width: 134%;
+        height: 134%;
+        border-radius: 50%;
+        background-color: #b6ebe7;
+        opacity: 0.3;
+        position: absolute;
+      }
+      .shine-2 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 118%;
+        height: 118%;
+        border-radius: 50%;
+        background-color: #b6e8eb;
+        position: absolute;
+      }
+      .real-moon {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background-color: white;
+        overflow: hidden;
+      }
+      .moon-shape {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        top: -25%;
+        right: -25%;
+        background-color: #b6e8eb;
+      }
+
+      .night-mode .ocean-landscape {
+        background: linear-gradient(0deg, #8ce8e1 0%, #8de9dd 100%);
+      }
+
+      .night-mode .hill-1 {
+        background-color: #4bcacc;
+      }
+      .night-mode .hill-2 {
+        background-color: #3f85a8;
+      }
+      .night-mode .hill-3 {
+        background-color: #47567f;
+      }
+      .night-mode .hill-4 {
+        background-color: #4a4973;
+      }
+
+      .night-mode .tree svg {
+        fill: #47567f !important;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .current-card {
+          grid-template-columns: 1fr;
+          padding: 2rem;
+        }
+        .forecast-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .logo h1 {
+          font-size: 2rem;
+        }
+        .forecast-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .weather-info h2 {
+          font-size: 2.2rem;
+        }
+        .main-temp span {
+          font-size: 4rem;
+        }
+        .main-temp img {
+          width: 90px;
+        }
+      }
+
+      /* Helper Classes */
+      .visible {
+        display: grid !important;
+      }
+      .visible-block {
+        display: block !important;
+      }
+
+      /* Icon Floating Animation */
+      .floating-icon {
+        font-size: 4rem; /* Adjusted for font icons */
+        color: var(--primary); /* Use primary color */
+        animation: float 4s ease-in-out infinite;
+        filter: drop-shadow(0 15px 30px rgba(30, 136, 229, 0.2));
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      /* From Uiverse.io by 00Kubi */
+      .theme-switch {
+        --toggle-size: 20px; /* Scaled down slightly for dashboard */
+        --container-width: 5.625em;
+        --container-height: 2.5em;
+        --container-radius: 6.25em;
+        --container-light-bg: #3d7eae;
+        --container-night-bg: #1d1f2c;
+        --circle-container-diameter: 3.375em;
+        --sun-moon-diameter: 2.125em;
+        --sun-bg: #ecca2f;
+        --moon-bg: #c4c9d1;
+        --spot-color: #959db1;
+        --circle-container-offset: calc(
+          (var(--circle-container-diameter) - var(--container-height)) / 2 * -1
+        );
+        --stars-color: #fff;
+        --clouds-color: #f3fdff;
+        --back-clouds-color: #aacadf;
+        --transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+        --circle-transition: 0.3s cubic-bezier(0, -0.02, 0.35, 1.17);
+      }
+
+      .theme-switch,
+      .theme-switch *,
+      .theme-switch *::before,
+      .theme-switch *::after {
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-size: var(--toggle-size);
+      }
+
+      .theme-switch__container {
+        width: var(--container-width);
+        height: var(--container-height);
+        background-color: var(--container-light-bg);
+        border-radius: var(--container-radius);
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow:
+          0em -0.062em 0.062em rgba(0, 0, 0, 0.25),
+          0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
+        transition: all var(--transition);
+        position: relative;
+        background-image: linear-gradient(
+          to bottom,
+          var(--container-light-bg) 0%,
+          #5490c0 100%
+        );
+      }
+
+      .theme-switch__container::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        box-shadow:
+          0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset,
+          0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
+        border-radius: var(--container-radius);
+      }
+
+      .theme-switch__checkbox {
+        display: none;
+      }
+
+      .theme-switch__circle-container {
+        width: var(--circle-container-diameter);
+        height: var(--circle-container-diameter);
+        background-color: rgba(255, 255, 255, 0.1);
+        position: absolute;
+        left: var(--circle-container-offset);
+        top: var(--circle-container-offset);
+        border-radius: var(--container-radius);
+        box-shadow:
+          inset 0 0 0 3.375em rgba(255, 255, 255, 0.1),
+          inset 0 0 0 3.375em rgba(255, 255, 255, 0.1),
+          0 0 0 0.625em rgba(255, 255, 255, 0.1),
+          0 0 0 1.25em rgba(255, 255, 255, 0.1);
+        display: flex;
+        transition: var(--circle-transition);
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .theme-switch__sun-moon-container {
+        pointer-events: auto;
+        position: relative;
+        z-index: 2;
+        width: var(--sun-moon-diameter);
+        height: var(--sun-moon-diameter);
+        margin: auto;
+        border-radius: var(--container-radius);
+        background-color: var(--sun-bg);
+        box-shadow:
+          0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset,
+          0em -0.062em 0.062em 0em #a1872a inset;
+        filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25))
+          drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
+        overflow: hidden;
+        transition: var(--transition);
+        transform: scale(1);
+      }
+
+      .theme-switch__sun-moon-container:hover {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .theme-switch__moon {
+        transform: translateX(100%);
+        width: 100%;
+        height: 100%;
+        background-color: var(--moon-bg);
+        border-radius: inherit;
+        box-shadow:
+          0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset,
+          0em -0.062em 0.062em 0em #969696 inset;
+        transition: all var(--transition);
+        position: relative;
+      }
+
+      .theme-switch__moon:hover {
+        transform: rotate(15deg);
+      }
+
+      .theme-switch__spot {
+        position: absolute;
+        top: 0.75em;
+        left: 0.312em;
+        width: 0.75em;
+        height: 0.75em;
+        border-radius: var(--container-radius);
+        background-color: var(--spot-color);
+        box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
+      }
+
+      .theme-switch__spot:nth-of-type(2) {
+        width: 0.375em;
+        height: 0.375em;
+        top: 0.937em;
+        left: 1.375em;
+      }
+
+      .theme-switch__spot:nth-last-of-type(3) {
+        width: 0.25em;
+        height: 0.25em;
+        top: 0.312em;
+        left: 0.812em;
+      }
+
+      .theme-switch__clouds {
+        width: 1.25em;
+        height: 1.25em;
+        background-color: var(--clouds-color);
+        border-radius: var(--container-radius);
+        position: absolute;
+        bottom: -0.625em;
+        left: 0.312em;
+        box-shadow:
+          0.937em 0.312em var(--clouds-color),
+          -0.312em -0.312em var(--back-clouds-color),
+          1.437em 0.375em var(--clouds-color),
+          0.5em -0.125em var(--back-clouds-color),
+          2.187em 0 var(--clouds-color),
+          1.25em -0.062em var(--back-clouds-color),
+          2.937em 0.312em var(--clouds-color),
+          2em -0.312em var(--back-clouds-color),
+          3.625em -0.062em var(--clouds-color),
+          2.625em 0em var(--back-clouds-color),
+          4.5em -0.312em var(--clouds-color),
+          3.375em -0.437em var(--back-clouds-color),
+          4.625em -1.75em 0 0.437em var(--clouds-color),
+          4em -0.625em var(--back-clouds-color),
+          4.125em -2.125em 0 0.437em var(--back-clouds-color);
+        transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+      }
+
+      .theme-switch__stars-container {
+        position: absolute;
+        color: var(--stars-color);
+        top: -100%;
+        left: 0.312em;
+        width: 2.75em;
+        height: auto;
+        transition: var(--transition);
+      }
+
+      /* Actions Theme Switch */
+      .theme-switch__checkbox:checked + .theme-switch__container {
+        background-color: var(--container-night-bg);
+        background-image: linear-gradient(
+          to bottom,
+          var(--container-night-bg) 0%,
+          #2d3142 100%
+        );
+      }
+
+      .theme-switch__checkbox:checked
+        + .theme-switch__container
+        .theme-switch__circle-container {
+        left: calc(
+          100% - var(--circle-container-offset) -
+            var(--circle-container-diameter)
+        );
+      }
+
+      .theme-switch__checkbox:checked
+        + .theme-switch__container
+        .theme-switch__moon {
+        transform: translate(0);
+      }
+
+      .theme-switch__checkbox:checked
+        + .theme-switch__container
+        .theme-switch__clouds {
+        bottom: -4.062em;
+      }
+
+      .theme-switch__checkbox:checked
+        + .theme-switch__container
+        .theme-switch__stars-container {
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .header-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        margin-top: 1rem;
+      }
+
+      @keyframes auroraWave {
+        0% {
+          transform: translateY(-100%) translateX(-50%);
+        }
+        100% {
+          transform: translateY(-100%) translateX(50%);
+        }
+      }
+
+      /* Premium Earth Loader Overlay */
+      .loader-overlay {
+        position: fixed;
+        inset: 0;
+        background: var(--bg-light); /* Adaptive background */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+
+      .loader-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      /* Blur Effect on Main Content */
+      body.loading-blur > *:not(.loader-overlay) {
+        filter: blur(8px);
+        transition: filter 0.4s ease;
+      }
+
+      /* From Uiverse.io by Novaxlo */
+      .earth-loader {
+        --watercolor: #3344c1;
+        --landcolor: #7cc133;
+        width: 7.5em;
+        height: 7.5em;
+        background-color: var(--watercolor);
+        position: relative;
+        overflow: hidden;
+        border-radius: 50%;
+        box-shadow:
+          inset 0em 0.5em rgb(255, 255, 255, 0.25),
+          inset 0em -0.5em rgb(0, 0, 0, 0.25);
+        border: solid 0.15em white;
+        animation: startround 1s;
+        animation-iteration-count: 1;
+      }
+
+      .earth p {
+        color: var(--text-main); /* Adaptive text color */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-top: 0.5em;
+        font-size: 1.25em;
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+
+      .earth-loader svg:nth-child(1) {
+        position: absolute;
+        bottom: -2em;
+        width: 7em;
+        height: auto;
+        animation: round1 4s infinite linear 0.75s;
+      }
+      .earth-loader svg:nth-child(2) {
+        position: absolute;
+        top: -3em;
+        width: 7em;
+        height: auto;
+        animation: round1 4s infinite linear;
+      }
+      .earth-loader svg:nth-child(3) {
+        position: absolute;
+        top: -2.5em;
+        width: 7em;
+        height: auto;
+        animation: round2 4s infinite linear;
+      }
+      .earth-loader svg:nth-child(4) {
+        position: absolute;
+        bottom: -2.2em;
+        width: 7em;
+        height: auto;
+        animation: round2 4s infinite linear 0.75s;
+      }
+
+      @keyframes startround {
+        0% {
+          filter: brightness(500%);
+          box-shadow: none;
+        }
+        75% {
+          filter: brightness(500%);
+          box-shadow: none;
+        }
+        100% {
+          filter: brightness(100%);
+          box-shadow:
+            inset 0em 0.5em rgb(255, 255, 255, 0.25),
+            inset 0em -0.5em rgb(0, 0, 0, 0.25);
+        }
+      }
+
+      @keyframes round1 {
+        0% {
+          left: -2em;
+          opacity: 100%;
+          transform: skewX(0deg) rotate(0deg);
+        }
+        30% {
+          left: -6em;
+          opacity: 100%;
+          transform: skewX(-25deg) rotate(25deg);
+        }
+        31% {
+          left: -6em;
+          opacity: 0%;
+          transform: skewX(-25deg) rotate(25deg);
+        }
+        35% {
+          left: 7em;
+          opacity: 0%;
+          transform: skewX(25deg) rotate(-25deg);
+        }
+        45% {
+          left: 7em;
+          opacity: 100%;
+          transform: skewX(25deg) rotate(-25deg);
+        }
+        100% {
+          left: -2em;
+          opacity: 100%;
+          transform: skewX(0deg) rotate(0deg);
+        }
+      }
+
+      @keyframes round2 {
+        0% {
+          left: 5em;
+          opacity: 100%;
+          transform: skewX(0deg) rotate(0deg);
+        }
+        75% {
+          left: -7em;
+          opacity: 100%;
+          transform: skewX(-25deg) rotate(25deg);
+        }
+        76% {
+          left: -7em;
+          opacity: 0%;
+          transform: skewX(-25deg) rotate(25deg);
+        }
+        77% {
+          left: 8em;
+          opacity: 0%;
+          transform: skewX(25deg) rotate(-25deg);
+        }
+        80% {
+          left: 8em;
+          opacity: 100%;
+          transform: skewX(25deg) rotate(-25deg);
+        }
+        100% {
+          left: 5em;
+          opacity: 100%;
+          transform: skewX(0deg) rotate(0deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Premium Loader Overlay -->
+    <div id="global-loader" class="loader-overlay">
+      <div class="earth">
+        <div class="earth-loader">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <path
+              transform="translate(100 100)"
+              d="M29.4,-17.4C33.1,1.8,27.6,16.1,11.5,31.6C-4.7,47,-31.5,63.6,-43,56C-54.5,48.4,-50.7,16.6,-41,-10.9C-31.3,-38.4,-15.6,-61.5,-1.4,-61C12.8,-60.5,25.7,-36.5,29.4,-17.4Z"
+              fill="#7CC133"
+            ></path>
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <path
+              transform="translate(100 100)"
+              d="M31.7,-55.8C40.3,-50,45.9,-39.9,49.7,-29.8C53.5,-19.8,55.5,-9.9,53.1,-1.4C50.6,7.1,43.6,14.1,41.8,27.6C40.1,41.1,43.4,61.1,37.3,67C31.2,72.9,15.6,64.8,1.5,62.2C-12.5,59.5,-25,62.3,-31.8,56.7C-38.5,51.1,-39.4,37.2,-49.3,26.3C-59.1,15.5,-78,7.7,-77.6,0.2C-77.2,-7.2,-57.4,-14.5,-49.3,-28.4C-41.2,-42.4,-44.7,-63,-38.5,-70.1C-32.2,-77.2,-16.1,-70.8,-2.3,-66.9C11.6,-63,23.1,-61.5,31.7,-55.8Z"
+              fill="#7CC133"
+            ></path>
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <path
+              transform="translate(100 100)"
+              d="M30.6,-49.2C42.5,-46.1,57.1,-43.7,67.6,-35.7C78.1,-27.6,84.6,-13.8,80.3,-2.4C76.1,8.9,61.2,17.8,52.5,29.1C43.8,40.3,41.4,53.9,33.7,64C26,74.1,13,80.6,2.2,76.9C-8.6,73.1,-17.3,59,-30.6,52.1C-43.9,45.3,-61.9,45.7,-74.1,38.2C-86.4,30.7,-92.9,15.4,-88.6,2.5C-84.4,-10.5,-69.4,-20.9,-60.7,-34.6C-52.1,-48.3,-49.8,-65.3,-40.7,-70C-31.6,-74.8,-15.8,-67.4,-3.2,-61.8C9.3,-56.1,18.6,-52.3,30.6,-49.2Z"
+              fill="#7CC133"
+            ></path>
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <path
+              transform="translate(100 100)"
+              d="M39.4,-66C48.6,-62.9,51.9,-47.4,52.9,-34.3C53.8,-21.3,52.4,-10.6,54.4,1.1C56.3,12.9,61.7,25.8,57.5,33.2C53.2,40.5,39.3,42.3,28.2,46C17,49.6,8.5,55.1,1.3,52.8C-5.9,50.5,-11.7,40.5,-23.6,37.2C-35.4,34,-53.3,37.5,-62,32.4C-70.7,27.4,-70.4,13.7,-72.4,-1.1C-74.3,-15.9,-78.6,-31.9,-73.3,-43C-68.1,-54.2,-53.3,-60.5,-39.5,-60.9C-25.7,-61.4,-12.9,-56,1.1,-58C15.1,-59.9,30.2,-69.2,39.4,-66Z"
+              fill="#7CC133"
+            ></path>
+          </svg>
+        </div>
+        <p>Searching...</p>
+      </div>
+    </div>
+
+    <main class="app-container">
+      <!-- Header -->
+      <header>
+        <div class="logo">
+          <h1>WeatherSky</h1>
+          <p>Industry-Standard Real-Time Forecasts</p>
+        </div>
+        <div class="header-controls">
+          <!-- From Uiverse.io by 00Kubi -->
+          <label class="theme-switch">
+            <input
+              class="theme-switch__checkbox"
+              type="checkbox"
+              id="theme-toggle"
+            />
+            <div class="theme-switch__container">
+              <div class="theme-switch__clouds"></div>
+              <div class="theme-switch__stars-container">
+                <svg
+                  fill="none"
+                  viewBox="0 0 144 55"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z"
+                    clip-rule="evenodd"
+                    fill-rule="evenodd"
+                  ></path>
+                </svg>
+              </div>
+              <div class="theme-switch__circle-container">
+                <div class="theme-switch__sun-moon-container">
+                  <div class="theme-switch__moon">
+                    <div class="theme-switch__spot"></div>
+                    <div class="theme-switch__spot"></div>
+                    <div class="theme-switch__spot"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="theme-switch__shooting-star"></div>
+              <div class="theme-switch__shooting-star-2"></div>
+              <div class="theme-switch__meteor"></div>
+              <div class="theme-switch__stars-cluster">
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+              </div>
+              <div class="theme-switch__aurora"></div>
+              <div class="theme-switch__comets">
+                <div class="comet"></div>
+                <div class="comet"></div>
+              </div>
+            </div>
+          </label>
+        </div>
+      </header>
+
+      <!-- Search Section -->
+      <section class="search-section">
+        <form id="search-form" class="search-bar">
+          <input
+            type="text"
+            id="city-input"
+            class="input-field"
+            placeholder="Search here location eg: Ranchi"
+            autocomplete="off"
+            aria-label="City Name Search"
+          />
+          <button type="submit">Search</button>
+        </form>
+      </section>
+
+      <!-- Status Area -->
+      <div class="status-area">
+        <div id="loader" role="status" aria-label="Loading weather data"></div>
+        <div id="error-banner" role="alert"></div>
+      </div>
+
+      <!-- Current Weather Section -->
+      <section id="current-section" class="current-card">
+        <div class="weather-info">
+          <h2 id="city-name">London, GB</h2>
+          <div class="date" id="current-date">Friday, October 24</div>
+          <div class="main-temp">
+            <i id="weather-icon" class="floating-icon"></i>
+            <span id="temp-val">24°</span>
+          </div>
+          <div class="weather-desc" id="weather-desc">Clear Sky</div>
+        </div>
+        <div class="details-grid">
+          <!-- Details Grid: Content Injected by JS -->
+          <div class="details-grid"></div>
+        </div>
+      </section>
+
+      <!-- Forecast Section -->
+      <section id="forecast-section" class="forecast-section">
+        <h3 id="forecast-title">5-Day Forecast</h3>
+        <div class="forecast-grid" id="forecast-grid">
+          <!-- Forecast Cards Injected Here -->
+        </div>
+      </section>
+    </main>
+
+    <script>
+      /**
+       * Weather Dashboard Core Logic
+       * Patterns: Component-Based Architecture, Data Service Layer, localStorage Proxy
+       */
+
+      // 1. Config & Constants
+      const CONFIG = {
+        API_KEY: "d3c132ff743116450217c8cd03aba613", // [PLACEHOLDER] Insert your OpenWeatherMap API key here
+        BASE_URL: "https://api.openweathermap.org/data/2.5",
+        UNITS: "metric",
+      };
+
+      // 2. DOM Selectors
+      const el = {
+        form: document.getElementById("search-form"),
+        input: document.getElementById("city-input"),
+        loader: document.getElementById("loader"),
+        error: document.getElementById("error-banner"),
+        currentSection: document.getElementById("current-section"),
+        forecastSection: document.getElementById("forecast-section"),
+        forecastGrid: document.getElementById("forecast-grid"),
+
+        // Text Elements
+        cityName: document.getElementById("city-name"),
+        currentDate: document.getElementById("current-date"),
+        icon: document.getElementById("weather-icon"),
+        temp: document.getElementById("temp-val"),
+        desc: document.getElementById("weather-desc"),
+        feelsLike: document.getElementById("feels-like"),
+        humidity: document.getElementById("humidity"),
+        wind: document.getElementById("wind-speed"),
+        pressure: document.getElementById("pressure"),
+
+        // Theme Toggle
+        themeToggle: document.getElementById("theme-toggle"),
+        globalLoader: document.getElementById("global-loader"), // New Loader Element
+      };
+
+      // 3. Application State
+      const state = {
+        loading: false,
+        error: null,
+        data: null,
+        forecast: [],
+      };
+
+      // 4. Core Functions
+
+      /**
+       * Initialize App
+       */
+      document.addEventListener("DOMContentLoaded", () => {
+        // Theme initialization
+        const savedTheme = localStorage.getItem("weatherTheme");
+        if (savedTheme === "night") {
+          document.body.classList.add("night-mode");
+          el.themeToggle.checked = true;
+        }
+
+        // Populate input for convenience, but don't auto-fetch (User Preference: Clean Start)
+        const lastCity = localStorage.getItem("weatherLastCity");
+        if (lastCity) {
+          el.input.value = lastCity;
+        }
+      });
+
+      el.form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const city = el.input.value.trim();
+        if (city) handleSearch(city);
+      });
+
+      el.themeToggle.addEventListener("change", () => {
+        const isNight = el.themeToggle.checked;
+        document.body.classList.toggle("night-mode", isNight);
+        localStorage.setItem("weatherTheme", isNight ? "night" : "day");
+      });
+
+      /**
+       * Main Search Orchestrator
+       */
+      async function handleSearch(city) {
+        toggleLoader(true); // Show loader + blur
+
+        try {
+          // Delay + Fetch current and forecast in parallel
+          const [_, current, forecastList] = await Promise.all([
+            new Promise((resolve) => setTimeout(resolve, 2500)), // 2.5s Artificial Delay
+            fetchWeatherData("weather", city),
+            fetchWeatherData("forecast", city),
+          ]);
+
+          // Update Storage
+          localStorage.setItem("weatherLastCity", city);
+          el.input.value = city;
+
+          // Process Data
+          state.data = current;
+          state.forecast = processForecast(forecastList.list);
+
+          renderDashboard();
+          updateUIState("SUCCESS");
+        } catch (err) {
+          state.error = err.message;
+          updateUIState("ERROR");
+        } finally {
+          toggleLoader(false); // Hide loader + remove blur
+        }
+      }
+
+      function toggleLoader(show) {
+        if (show) {
+          el.globalLoader.classList.add("active");
+          document.body.classList.add("loading-blur");
+        } else {
+          el.globalLoader.classList.remove("active");
+          document.body.classList.remove("loading-blur");
+        }
+      }
+
+      /**
+       * API Service Wrapper
+       */
+      async function fetchWeatherData(endpoint, city) {
+        const url = `${CONFIG.BASE_URL}/${endpoint}?q=${encodeURIComponent(city)}&units=${CONFIG.UNITS}&appid=${CONFIG.API_KEY}`;
+
+        try {
+          const response = await fetch(url);
+          if (!response.ok) {
+            if (response.status === 404)
+              throw new Error("City not found. Please try again.");
+            if (response.status === 401)
+              throw new Error("API Key issue. Please check config.");
+            throw new Error("Unable to fetch weather data.");
+          }
+          return await response.json();
+        } catch (err) {
+          if (err.name === "TypeError")
+            throw new Error("Network connection lost.");
+          throw err;
+        }
+      }
+
+      /**
+       * Process 5-Day Forecast
+       * OpenWeatherMap gives 3-hour chunks. This picks one per day around noon.
+       */
+      function processForecast(list) {
+        const daily = [];
+        const seenDates = new Set();
+
+        for (const item of list) {
+          const date = item.dt_txt.split(" ")[0];
+          const time = item.dt_txt.split(" ")[1];
+
+          // Pick the entry closest to 12:00 PM for each day
+          if (!seenDates.has(date) && time === "12:00:00") {
+            daily.push(item);
+            seenDates.add(date);
+          }
+        }
+
+        // Fallback: If 12:00 entries aren't available for today/next, pick one per date
+        if (daily.length < 5) {
+          const fallback = [];
+          const fallbackDates = new Set();
+          for (const item of list) {
+            const date = item.dt_txt.split(" ")[0];
+            if (!fallbackDates.has(date)) {
+              fallback.push(item);
+              fallbackDates.add(date);
+            }
+          }
+          return fallback.slice(0, 5);
+        }
+
+        return daily;
+      }
+
+      /**
+       * UI Render Functions
+       */
+
+      /**
+       * Maps OWM codes to Bootstrap Icons
+       */
+      function getBootstrapIconClass(owmCode) {
+        const mapping = {
+          "01d": "bi-brightness-high-fill",
+          "01n": "bi-moon-stars-fill",
+          "02d": "bi-cloud-sun",
+          "02n": "bi-cloud-moon-fill",
+          "03d": "bi-cloudy",
+          "03n": "bi-cloudy",
+          "04d": "bi-cloud-haze2",
+          "04n": "bi-cloud-haze2",
+          "09d": "bi-cloud-rain",
+          "09n": "bi-cloud-rain",
+          "10d": "bi-cloud-lightning-rain-fill",
+          "10n": "bi-cloud-lightning-rain-fill",
+          "11d": "bi-tsunami",
+          "11n": "bi-tsunami",
+          "13d": "bi-snow",
+          "13n": "bi-snow",
+          "50d": "bi-cloud-haze",
+          "50n": "bi-cloud-haze",
+        };
+        return mapping[owmCode] || "bi-brightness-high-fill";
+      }
+
+      function renderDashboard() {
+        const { data, forecast } = state;
+
+        // Current Weather
+        el.cityName.textContent = `${data.name}, ${data.sys.country}`;
+        el.currentDate.textContent = new Date().toLocaleDateString("en-US", {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+        });
+
+        // Use Bootstrap Icons
+        el.icon.className = `floating-icon bi ${getBootstrapIconClass(data.weather[0].icon)}`;
+        el.temp.textContent = `${Math.round(data.main.temp)}°`;
+        el.desc.textContent = data.weather[0].description;
+
+        // Render Premium Detail Cards
+        const detailsData = [
+          { label: "Feels Like", val: `${Math.round(data.main.feels_like)}°C` },
+          { label: "Humidity", val: `${data.main.humidity}%` },
+          {
+            label: "Wind Speed",
+            val: `${Math.round(data.wind.speed * 3.6)} km/h`,
+          },
+          { label: "Pressure", val: `${data.main.pressure} hPa` },
+        ];
+
+        const detailsHTML = detailsData
+          .map(
+            (item) => `
+            <div class="detail-card">
+                <div class="notiglow"></div>
+                <div class="notiborderglow"></div>
+                <div class="notititle">${item.label}</div>
+                <div class="notibody">${item.val}</div>
+            </div>
+        `,
+          )
+          .join("");
+
+        document.querySelector(".details-grid").innerHTML = detailsHTML;
+
+        // 5-Day Forecast
+        el.forecastGrid.innerHTML = forecast
+          .map((day) => {
+            const dateObj = new Date(day.dt * 1000);
+            const dayName = dateObj.toLocaleDateString("en-US", {
+              weekday: "long",
+            });
+            const dateStr = dateObj.toLocaleDateString("en-US", {
+              day: "numeric",
+              month: "short",
+            });
+
+            return `
+                <div class="landscape-card">
+                    <section class="landscape-section">
+                        <div class="sky-landscape"></div>
+                        
+                        <!-- Sun (Day) -->
+                        <div class="sun-landscape"></div>
+                        
+                        <!-- Moon (Night) -->
+                        <div class="moon-landscape">
+                            <div class="shine-1"></div>
+                            <div class="shine-2"></div>
+                            <div class="real-moon">
+                                <div class="moon-shape"></div>
+                            </div>
+                        </div>
+
+                        <div class="hill-1"></div>
+                        <div class="hill-2"></div>
+                        <div class="ocean-landscape"></div>
+                        <div class="hill-3"></div>
+                        <div class="hill-4"></div>
+                        
+                        <div class="tree tree-1">
+                            <svg viewBox="0 0 64 64" fill="#1F5A3E"><path d="M32,0C18.148,0,12,23.188,12,32c0,9.656,6.883,17.734,16,19.594V60c0,2.211,1.789,4,4,4s4-1.789,4-4v-8.406 C45.117,49.734,52,41.656,52,32C52,22.891,46.051,0,32,0z"/></svg>
+                        </div>
+                        <div class="tree tree-2" style="left: 25%; bottom: 12%;">
+                            <svg viewBox="0 0 64 64" fill="#1F5A3E"><path d="M32,0C18.148,0,12,23.188,12,32c0,9.656,6.883,17.734,16,19.594V60c0,2.211,1.789,4,4,4s4-1.789,4-4v-8.406 C45.117,49.734,52,41.656,52,32C52,22.891,46.051,0,32,0z"/></svg>
+                        </div>
+                        <div class="tree tree-3">
+                            <svg viewBox="0 0 64 64" fill="#1F5A3E"><path d="M32,0C18.148,0,12,23.188,12,32c0,9.656,6.883,17.734,16,19.594V60c0,2.211,1.789,4,4,4s4-1.789,4-4v-8.406 C45.117,49.734,52,41.656,52,32C52,22.891,46.051,0,32,0z"/></svg>
+                        </div>
+                    </section>
+                    <section class="content-section-landscape">
+                        <div class="weather-main-info">
+                            <div>
+                                <h4>${dayName}</h4>
+                                <p>${dateStr}</p>
+                                <p style="color:var(--primary); font-weight:600; font-size: 0.8rem; margin-top: 4px;">${day.weather[0].main}</p>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                                <i class="bi ${getBootstrapIconClass(day.weather[0].icon)}" style="font-size: 1.5rem; color: var(--primary); margin-bottom: 5px;"></i>
+                                <span class="temp-landscape">${Math.round(day.main.temp)}°</span>
+                            </div>
+                        </div>
+                        <div class="metrics-landscape">
+                            <div class="metric-small">
+                                <span class="label">Hum.</span>
+                                <span class="val">${day.main.humidity}%</span>
+                            </div>
+                            <div class="metric-small">
+                                <span class="label">Wind</span>
+                                <span class="val">${Math.round(day.wind.speed * 3.6)}k/h</span>
+                            </div>
+                            <div class="metric-small">
+                                <span class="label">Press.</span>
+                                <span class="val">${day.main.pressure}hPa</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            `;
+          })
+          .join("");
+      }
+
+      /**
+       * State Controller
+       * Handles visibility and transitions between Loading, Error, and Content
+       */
+      function updateUIState(mode) {
+        // Reset
+        el.loader.style.display = "none";
+        el.error.style.display = "none";
+        el.currentSection.classList.remove("visible");
+        el.forecastSection.classList.remove("visible-block");
+
+        switch (mode) {
+          case "LOADING":
+            el.loader.style.display = "block";
+            break;
+          case "ERROR":
+            el.error.textContent = state.error;
+            el.error.style.display = "block";
+            break;
+          case "SUCCESS":
+            el.currentSection.classList.add("visible");
+            el.forecastSection.classList.add("visible-block");
+            break;
+        }
+      }
+    </script>
+  </body>
+</html>
